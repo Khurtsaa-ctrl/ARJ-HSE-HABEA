@@ -1,0 +1,38 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  # SUPABASE_URL нь нууц биш — төслийн нээлттэй хаяг бөгөөд браузерт заавал
+  # байх ёстой. Тиймээс нууц хайгчаас чөлөөлнө.
+  # SUPABASE_SERVICE_KEY-г ЧӨЛӨӨЛӨХГҮЙ: тэр нь index.html дотор хэзээ ч
+  # байх ёсгүй бөгөөд Netlify түүнийг үргэлжлүүлэн шалгана.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
+
+[[redirects]]
+  from = "/api/ai"
+  to = "/.netlify/functions/ai"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/users"
+  to = "/.netlify/functions/users"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/legal-sync"
+  to = "/.netlify/functions/legal-sync"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/attendance-digest"
+  to = "/.netlify/functions/attendance-digest"
+  status = 200
+  force = true
+
+# Хуваарьт ажил. Цагийг функц бүрийн `export const config` дотор заасан:
+#   legal-sync        — өдөр бүр 10:00 (Улаанбаатар)
+#   attendance-digest — өдөр бүр 09:30 (Улаанбаатар)
