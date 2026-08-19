@@ -59,3 +59,9 @@ to exercise/screenshot when no credentials are available.
 ### Misc
 - The `?v=…` version markers on the data `<script>` tags are normally bumped by
   `scripts/pwa-build.mjs` (not in this repo). Do not hand-edit them.
+
+### File delivery (user preference)
+When the user asks for a zip / deploy package / “file-aar өг”, put the file in
+`/opt/cursor/artifacts/` **and** the workspace root, then reply with an HTML
+download link (`<a href="..." download="filename.zip">`) so it opens the
+browser download immediately. Do not only mention the path in prose.
